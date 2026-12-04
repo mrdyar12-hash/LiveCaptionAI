@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: livecaption-ai-backend
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: AI_PROVIDER
+        value: groq
+      - key: GROQ_API_KEY
+        sync: false
+      - key: APP_ACCESS_TOKEN
+        generateValue: true
