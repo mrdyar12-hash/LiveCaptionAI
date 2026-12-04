@@ -131,6 +131,7 @@ async def run_provider(audio: bytes, target: str):
             return {"text": translated, "source": source, "target": target}
         except Exception as exc:
             last_error = exc
+            print("PROVIDER ERROR:", repr(exc), flush=True)
     raise HTTPException(status_code=502, detail=f"AI provider failed: {str(last_error)[:300]}")
 
 
